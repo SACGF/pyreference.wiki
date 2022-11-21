@@ -20,7 +20,9 @@ genome_sequence_fasta=/data/annotation/fasta/GCF_000001405.40_GRCh38.p14_genomic
 
 This simplifies creating reference objects, eg:
 
-```Reference("GRCh37")```
+```
+Reference("GRCh37")
+```
 
 is the equivalent of calling:
 
