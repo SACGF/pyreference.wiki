@@ -18,4 +18,21 @@ Below are the latest files for Refseq/Ensembl. Note: GRCh37 is not updated frequ
 
 ## Create from GFF/GTF
 
-* [Creating Genes JSON files](creating_genes_json_files)
+See [cdot wiki](https://github.com/SACGF/cdot/wiki)
+
+```
+git clone https://github.com/SACGF/cdot
+export CDOT_DIR=$(pwd)/cdot/generate_transcript_data
+
+# This generates a gene info JSON file (only need 1 for all generated gene JSON files)
+export EMAIL=you@youremail.com  # Make sure to change this
+${CDOT_DIR}/gene_info.sh
+CDOT_VERSION=$(${CDOT_DIR}/cdot_json.py --version)
+GENE_INFO_JSON=gene-info-${CDOT_VERSION}.json.gz
+
+# Example for refseq GRCh38
+FILENAME=GCF_000001405.40_GRCh38.p14_genomic.gff.gz
+URL=https://ftp.ncbi.nlm.nih.gov/refseq/H_sapiens/annotation/annotation_releases/110/GCF_000001405.40_GRCh38.p14/${FILENAME}
+wget ${URL}
+cdot/generate_transcript_data/cdot_json.py gff3_to_json --url=${URL} --genome-build=GRCh38 --gene-info-json ${GENE_INFO_JSON} --output ${FILENAME}.json.gz ${FILENAME}
+```
