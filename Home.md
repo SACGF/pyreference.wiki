@@ -6,4 +6,5 @@
 
 ### API reference
 
+* [[Using reference]]
 * [[command line reference]] - easily switch builds via command line
