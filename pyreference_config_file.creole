@@ -1,4 +1,4 @@
-Create a file ```~/pyreference.cfg```  which holds your user settings. Eg:
+Create a file ```~/pyreference.cfg``` which holds your user settings. Eg:
 
 ```
 [global]
